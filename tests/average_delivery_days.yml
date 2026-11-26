@@ -1,0 +1,12 @@
+name: average_delivery_days
+prompt: 已送达订单平均多少天送达？
+sql: |
+  SELECT round(
+    AVG(date_diff('day', order_purchase_timestamp, order_delivered_customer_date)), 2
+  ) AS average_delivery_days
+  FROM olist_orders_dataset
+  WHERE order_status = 'delivered'
+    AND order_delivered_customer_date IS NOT NULL
+assertions:
+  - type: tool_call
+    tool: execute_sql

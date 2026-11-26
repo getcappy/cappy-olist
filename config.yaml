@@ -1,7 +1,4 @@
-# Configuration documentation:
-# https://github.com/selectdb/cappy/blob/main/llms-wiki/05-context.md
-
 databases:
-- type: duckdb
-  name: olist
-  path: /Users/mry/Downloads/cappy-agent/olist-data/olist.duckdb
+  - name: duckdb-olist
+    type: duckdb
+    path: ./olist.duckdb

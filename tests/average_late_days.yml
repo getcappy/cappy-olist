@@ -1,0 +1,12 @@
+name: average_late_days
+prompt: 延迟交付的订单平均晚到几天？
+sql: |
+  SELECT round(AVG(
+    date_diff('day', order_estimated_delivery_date, order_delivered_customer_date)
+  ), 2) AS average_late_days
+  FROM olist_orders_dataset
+  WHERE order_status = 'delivered'
+    AND order_delivered_customer_date > order_estimated_delivery_date
+assertions:
+  - type: tool_call
+    tool: execute_sql
