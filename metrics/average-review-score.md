@@ -1,6 +1,6 @@
 ---
 name: Average review score
-description: Average customer review score from 1 to 5. aliases: avg rating, 平均评分, 满意度
+description: Average customer review score from 1 to 5. aliase names - avg rating, 平均评分, 满意度
 type: Metric
 ---
 
